@@ -3,9 +3,198 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Add New Product — nocapfinds Admin</title>
+  <title>Product Manager — nocapfinds</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+  <style>
+    .manager-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-lg);
+    }
+    .mini-card {
+      background: var(--color-bg-white);
+      border: var(--card-border);
+      border-radius: var(--card-radius-sm);
+      overflow: hidden;
+      position: relative;
+      transition: all var(--transition-base);
+    }
+    .mini-card:hover {
+      box-shadow: var(--card-shadow-hover);
+    }
+    .mini-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .mini-card__body {
+      padding: var(--spacing-sm) var(--spacing-md);
+    }
+    .mini-card__title {
+      font-family: var(--font-accent);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-card__meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+    }
+    .mini-card__delete {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      background: rgba(220, 50, 50, 0.85);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      z-index: 2;
+    }
+    .mini-card:hover .mini-card__delete {
+      opacity: 1;
+    }
+    .mini-card__edit {
+      position: absolute;
+      top: 8px;
+      right: 42px;
+      width: 28px;
+      height: 28px;
+      background: rgba(218, 98, 125, 0.85);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      z-index: 2;
+    }
+    .mini-card:hover .mini-card__edit {
+      opacity: 1;
+    }
+    .tab-bar {
+      display: flex;
+      gap: var(--spacing-xs);
+      margin-bottom: var(--spacing-lg);
+      border-bottom: 2px solid var(--color-border-light);
+      padding-bottom: var(--spacing-xs);
+    }
+    .tab-btn {
+      padding: 10px 24px;
+      background: none;
+      border: none;
+      font-family: var(--font-primary);
+      font-size: var(--font-size-body);
+      font-weight: 500;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -3px;
+      transition: all var(--transition-fast);
+    }
+    .tab-btn:hover { color: var(--color-text-primary); }
+    .tab-btn.active {
+      color: var(--color-accent-rose);
+      border-bottom-color: var(--color-accent-rose);
+      font-weight: 600;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .top-actions {
+      display: flex;
+      gap: var(--spacing-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--spacing-md);
+    }
+    .product-count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--color-accent-peach);
+      color: var(--color-text-primary);
+      padding: 8px 16px;
+      border-radius: var(--btn-radius);
+      font-size: var(--font-size-small);
+      font-weight: 600;
+    }
+    .drag-zone {
+      border: 2px dashed var(--color-border-light);
+      border-radius: var(--card-radius);
+      padding: var(--spacing-xl);
+      text-align: center;
+      color: var(--color-text-muted);
+      margin-bottom: var(--spacing-md);
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+    .drag-zone:hover, .drag-zone.dragover {
+      border-color: var(--color-accent-rose);
+      background: rgba(218, 98, 125, 0.04);
+    }
+    .drag-zone input[type="file"] { display: none; }
+    .img-preview {
+      max-width: 200px;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: var(--card-radius-sm);
+      margin-top: var(--spacing-sm);
+    }
+    .success-banner {
+      background: linear-gradient(135deg, #d4edda, #c3e6cb);
+      color: #155724;
+      padding: var(--spacing-md);
+      border-radius: var(--btn-radius-sm);
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: var(--spacing-md);
+      display: none;
+      animation: slide-up 0.3s ease;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--color-bg-white);
+      border-radius: var(--card-radius);
+      padding: var(--spacing-xl);
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+    .modal-box h3 {
+      font-family: var(--font-accent);
+      margin-bottom: var(--spacing-md);
+    }
+  </style>
 </head>
 <body>
 
@@ -26,170 +215,242 @@
     </div>
   </header>
 
-  <!-- Admin Content -->
   <section class="admin-page">
-    <div class="container container--narrow">
+    <div class="container" style="max-width: 1000px;">
       <div class="section-header">
-        <h1 style="font-family: var(--font-accent); font-size: var(--font-size-h1);">Add New Product</h1>
-        <p>Fill in the form → Generate JSON → Paste into <code>products.json</code></p>
+        <h1 style="font-family: var(--font-accent); font-size: var(--font-size-h1);">Product Manager</h1>
+        <p>Add, edit, and manage your products — no coding needed</p>
         <div class="accent-line"></div>
       </div>
 
-      <div class="admin-form" id="admin-form">
-        <!-- Row 1: Title -->
-        <div class="form-group">
-          <label for="prod-title">Product Title *</label>
-          <input type="text" id="prod-title" placeholder="e.g., Laneige Lip Sleeping Mask" required>
-        </div>
+      <div id="success-banner" class="success-banner">✅ Product added successfully!</div>
 
-        <!-- Row 2: Description -->
-        <div class="form-group">
-          <label for="prod-desc">Description *</label>
-          <textarea id="prod-desc" placeholder="Write a fun, engaging description of the product..." required></textarea>
-        </div>
+      <!-- Tab Navigation -->
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('add')">➕ Add Product</button>
+        <button class="tab-btn" onclick="switchTab('manage')">📦 All Products <span id="count-badge"></span></button>
+        <button class="tab-btn" onclick="switchTab('analytics')">📊 Analytics</button>
+      </div>
 
-        <!-- Row 3: Image URL + Affiliate Link -->
-        <div class="form-row">
+      <!-- TAB 1: Add Product -->
+      <div id="tab-add" class="tab-content active">
+        <div class="admin-form" id="admin-form">
           <div class="form-group">
-            <label for="prod-image">Image URL *</label>
-            <input type="url" id="prod-image" placeholder="https://i.ibb.co/your-image.jpg" required>
+            <label for="prod-title">Product Title *</label>
+            <input type="text" id="prod-title" placeholder="e.g., Laneige Lip Sleeping Mask">
           </div>
+
+          <div class="form-group">
+            <label for="prod-desc">Description *</label>
+            <textarea id="prod-desc" placeholder="Write a fun, engaging description..."></textarea>
+          </div>
+
+          <!-- Image Upload / URL -->
+          <div class="form-group">
+            <label>Product Image *</label>
+            <div class="drag-zone" id="drag-zone" onclick="document.getElementById('file-input').click()">
+              <input type="file" id="file-input" accept="image/*">
+              <p style="font-size: 2rem; margin-bottom: 8px;">📸</p>
+              <p><strong>Click to upload</strong> or drag & drop</p>
+              <p style="font-size: var(--font-size-xs); margin-top: 4px;">Upload to <a href="https://imgbb.com" target="_blank">ImgBB</a> first, then paste URL below</p>
+            </div>
+            <input type="url" id="prod-image" placeholder="Paste image URL here (e.g., https://i.ibb.co/xyz/photo.jpg)" style="margin-top: 8px;">
+            <img id="img-preview" class="img-preview" style="display: none;">
+          </div>
+
           <div class="form-group">
             <label for="prod-link">Affiliate Link *</label>
-            <input type="url" id="prod-link" placeholder="https://amzn.to/your-link" required>
+            <input type="url" id="prod-link" placeholder="https://amzn.to/your-link">
           </div>
-        </div>
 
-        <!-- Row 4: Price + Original Price -->
-        <div class="form-row">
-          <div class="form-group">
-            <label for="prod-price">Price *</label>
-            <input type="text" id="prod-price" placeholder="$24.00">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prod-price">Price *</label>
+              <input type="text" id="prod-price" placeholder="$24.00">
+            </div>
+            <div class="form-group">
+              <label for="prod-original">Original Price (for ~~strikethrough~~)</label>
+              <input type="text" id="prod-original" placeholder="$35.00">
+            </div>
           </div>
-          <div class="form-group">
-            <label for="prod-original">Original Price (optional — strike-through)</label>
-            <input type="text" id="prod-original" placeholder="$35.00">
-          </div>
-        </div>
 
-        <!-- Row 5: Category + Badge -->
-        <div class="form-row">
-          <div class="form-group">
-            <label for="prod-category">Category *</label>
-            <select id="prod-category">
-              <option value="Beauty">Beauty</option>
-              <option value="Fashion">Fashion</option>
-              <option value="Home">Home</option>
-              <option value="Tech">Tech</option>
-              <option value="Lifestyle">Lifestyle</option>
-              <option value="Books">Books</option>
-            </select>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prod-category">Category *</label>
+              <select id="prod-category">
+                <option value="Beauty">💄 Beauty</option>
+                <option value="Fashion">👗 Fashion</option>
+                <option value="Home">🏠 Home</option>
+                <option value="Tech">📱 Tech</option>
+                <option value="Lifestyle">✨ Lifestyle</option>
+                <option value="Books">📚 Books</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="prod-badge">Badge</label>
+              <select id="prod-badge">
+                <option value="">None</option>
+                <option value="Trending">🔥 Trending</option>
+                <option value="Best Seller">⭐ Best Seller</option>
+                <option value="Viral">📱 Viral</option>
+                <option value="New">🆕 New</option>
+                <option value="Popular">💕 Popular</option>
+                <option value="Gift Idea">🎁 Gift Idea</option>
+                <option value="10% Off">10% Off</option>
+                <option value="20% Off">20% Off</option>
+                <option value="30% Off">30% Off</option>
+                <option value="50% Off">50% Off</option>
+              </select>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="prod-badge">Badge (optional)</label>
-            <select id="prod-badge">
-              <option value="">None</option>
-              <option value="Trending">🔥 Trending</option>
-              <option value="Best Seller">⭐ Best Seller</option>
-              <option value="Viral">📱 Viral</option>
-              <option value="New">🆕 New</option>
-              <option value="Popular">💕 Popular</option>
-              <option value="Gift Idea">🎁 Gift Idea</option>
-              <option value="Cozy Pick">☕ Cozy Pick</option>
-              <option value="10% Off">10% Off</option>
-              <option value="20% Off">20% Off</option>
-              <option value="30% Off">30% Off</option>
-              <option value="50% Off">50% Off</option>
-            </select>
-          </div>
-        </div>
 
-        <!-- Row 6: Tags + Featured -->
-        <div class="form-row">
-          <div class="form-group">
-            <label for="prod-tags">Tags (comma-separated)</label>
-            <input type="text" id="prod-tags" placeholder="skincare, lips, bestseller">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prod-tags">Tags (comma separated)</label>
+              <input type="text" id="prod-tags" placeholder="skincare, lips, bestseller">
+            </div>
+            <div class="form-group">
+              <label for="prod-featured">Show on Homepage?</label>
+              <select id="prod-featured">
+                <option value="false">No</option>
+                <option value="true">⭐ Yes — Featured</option>
+              </select>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="prod-featured">Featured on Homepage?</label>
-            <select id="prod-featured">
-              <option value="false">No</option>
-              <option value="true">Yes</option>
-            </select>
-          </div>
-        </div>
 
-        <!-- Actions -->
-        <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap; margin-top: var(--spacing-md);">
-          <button class="btn btn--primary" onclick="generateJSON()">✨ Generate JSON</button>
-          <button class="btn btn--secondary" onclick="previewProduct()">👀 Preview Card</button>
-          <button class="btn btn--ghost" onclick="clearForm()">🗑 Clear Form</button>
-        </div>
-
-        <!-- Preview -->
-        <div id="preview-container" style="margin-top: var(--spacing-lg); display: none;">
-          <h3 style="font-family: var(--font-accent); margin-bottom: var(--spacing-md);">Card Preview</h3>
-          <div class="product-grid" style="grid-template-columns: 1fr; max-width: 320px;">
-            <div id="preview-card"></div>
-          </div>
-        </div>
-
-        <!-- JSON Output -->
-        <div id="json-output-container" style="display: none; margin-top: var(--spacing-lg);">
-          <h3 style="font-family: var(--font-accent); margin-bottom: var(--spacing-sm);">Generated JSON</h3>
-          <p style="font-size: var(--font-size-small); color: var(--color-text-muted); margin-bottom: var(--spacing-sm);">
-            Copy this and paste it into <code>products.json</code> (add a comma before it if it's not the first item).
-          </p>
-          <div class="json-output" id="json-output">
-            <button class="copy-btn" onclick="copyJSON()">📋 Copy</button>
-            <pre id="json-text"></pre>
+          <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap; margin-top: var(--spacing-lg);">
+            <button class="btn btn--primary" onclick="addProduct()" id="add-btn">✨ Add Product</button>
+            <button class="btn btn--secondary" onclick="clearForm()">🗑 Clear</button>
           </div>
         </div>
       </div>
 
-      <!-- Quick Guide -->
-      <div style="margin-top: var(--spacing-xl); padding: var(--spacing-lg); background: var(--color-accent-peach); border-radius: var(--card-radius);">
-        <h3 style="font-family: var(--font-accent); margin-bottom: var(--spacing-md);">📖 Quick Guide: How to Add a Product</h3>
-        <ol style="line-height: 2; padding-left: var(--spacing-md); color: var(--color-text-secondary);">
-          <li><strong>Upload your product image</strong> to <a href="https://imgbb.com" target="_blank">ImgBB</a> (free) and copy the direct image URL</li>
-          <li><strong>Get your affiliate link</strong> from Amazon Associates, ShareASale, etc.</li>
-          <li><strong>Fill in the form above</strong> with all the product details</li>
-          <li><strong>Click "Generate JSON"</strong> to get the product entry</li>
-          <li><strong>Open <code>products.json</code></strong> in any text editor</li>
-          <li><strong>Paste the JSON</strong> before the last <code>]</code> bracket (add a comma after the previous entry)</li>
-          <li><strong>Save the file</strong> — that's it! The product will appear on the site.</li>
-        </ol>
+      <!-- TAB 2: Manage Products -->
+      <div id="tab-manage" class="tab-content">
+        <div class="top-actions">
+          <span class="product-count-badge" id="product-count-display">📦 0 products</span>
+          <button class="btn btn--primary btn--small" onclick="downloadJSON()">💾 Download products.json</button>
+          <button class="btn btn--secondary btn--small" onclick="document.getElementById('import-file').click()">📂 Import JSON</button>
+          <input type="file" id="import-file" accept=".json" style="display:none;" onchange="importJSON(event)">
+        </div>
+        <div class="manager-grid" id="manager-grid">
+          <!-- Products rendered here -->
+        </div>
       </div>
 
-      <!-- Click Analytics -->
-      <div style="margin-top: var(--spacing-xl);" id="analytics-section">
-        <div class="section-header">
-          <h2>Click Analytics</h2>
-          <p>Simple tracking of affiliate link clicks (stored in your browser)</p>
-          <div class="accent-line"></div>
-        </div>
+      <!-- TAB 3: Analytics -->
+      <div id="tab-analytics" class="tab-content">
         <div class="admin-form">
-          <div id="analytics-content" style="color: var(--color-text-secondary);">
-            Loading analytics...
-          </div>
-          <button class="btn btn--ghost" onclick="clearAnalytics()" style="margin-top: var(--spacing-md);">Clear Analytics Data</button>
+          <div id="analytics-content">Loading...</div>
+          <button class="btn btn--ghost btn--small" onclick="clearAnalytics()" style="margin-top: var(--spacing-md);">Clear Analytics Data</button>
         </div>
+      </div>
+
+      <!-- Quick Steps -->
+      <div style="margin-top: var(--spacing-xl); padding: var(--spacing-lg); background: var(--color-accent-peach); border-radius: var(--card-radius);">
+        <h3 style="font-family: var(--font-accent); margin-bottom: var(--spacing-md);">⚡ How It Works (3 Steps)</h3>
+        <ol style="line-height: 2.2; padding-left: var(--spacing-md); color: var(--color-text-secondary);">
+          <li>📸 <strong>Upload image</strong> to <a href="https://imgbb.com" target="_blank">ImgBB.com</a> → copy direct URL</li>
+          <li>📝 <strong>Fill the form above</strong> → click <strong>"Add Product"</strong></li>
+          <li>💾 Go to <strong>"All Products"</strong> tab → click <strong>"Download products.json"</strong> → replace the old file → push to GitHub</li>
+        </ol>
+        <p style="margin-top: var(--spacing-sm); font-size: var(--font-size-small); color: var(--color-text-muted);">
+          Git push command: <code>cd ~/Desktop/sunny\ new\ website && git add -A && git commit -m "New product" && git push</code>
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal-box">
+      <h3>✏️ Edit Product</h3>
+      <input type="hidden" id="edit-id">
+      <div class="form-group"><label>Title</label><input type="text" id="edit-title"></div>
+      <div class="form-group"><label>Description</label><textarea id="edit-desc"></textarea></div>
+      <div class="form-group"><label>Image URL</label><input type="url" id="edit-image"></div>
+      <div class="form-group"><label>Affiliate Link</label><input type="url" id="edit-link"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Price</label><input type="text" id="edit-price"></div>
+        <div class="form-group"><label>Original Price</label><input type="text" id="edit-original"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category</label>
+          <select id="edit-category">
+            <option value="Beauty">Beauty</option><option value="Fashion">Fashion</option>
+            <option value="Home">Home</option><option value="Tech">Tech</option>
+            <option value="Lifestyle">Lifestyle</option><option value="Books">Books</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Featured?</label>
+          <select id="edit-featured">
+            <option value="false">No</option><option value="true">Yes</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex; gap: var(--spacing-sm); margin-top: var(--spacing-md);">
+        <button class="btn btn--primary btn--small" onclick="saveEdit()">💾 Save</button>
+        <button class="btn btn--secondary btn--small" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer">
     <div class="container" style="display: block; text-align: center;">
       <div class="footer-bottom" style="border: none; margin: 0; padding: var(--spacing-md) 0;">
-        <p>nocapfinds Admin Panel — For your eyes only 👀</p>
+        <p>nocapfinds Admin Panel 👀</p>
       </div>
     </div>
   </footer>
 
   <script>
-    // Generate JSON from form
-    function generateJSON() {
+    // ── Product Storage ────────────────────────────────────
+    let products = [];
+
+    // Load from localStorage or fetch from JSON
+    async function init() {
+      const stored = localStorage.getItem('nocap_products');
+      if (stored) {
+        products = JSON.parse(stored);
+      } else {
+        try {
+          const res = await fetch('products.json');
+          if (res.ok) products = await res.json();
+        } catch (e) {
+          console.log('No products.json found, starting fresh');
+        }
+      }
+      renderManager();
+      loadAnalytics();
+      updateCount();
+    }
+
+    function saveToStorage() {
+      localStorage.setItem('nocap_products', JSON.stringify(products));
+      updateCount();
+    }
+
+    function updateCount() {
+      const badge = document.getElementById('count-badge');
+      const display = document.getElementById('product-count-display');
+      if (badge) badge.textContent = `(${products.length})`;
+      if (display) display.textContent = `📦 ${products.length} product${products.length !== 1 ? 's' : ''}`;
+    }
+
+    // ── Tab Switching ──────────────────────────────────────
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      event.target.classList.add('active');
+      if (tab === 'manage') renderManager();
+      if (tab === 'analytics') loadAnalytics();
+    }
+
+    // ── Add Product ────────────────────────────────────────
+    function addProduct() {
       const title = document.getElementById('prod-title').value.trim();
       const desc = document.getElementById('prod-desc').value.trim();
       const image = document.getElementById('prod-image').value.trim();
@@ -197,16 +458,16 @@
       const price = document.getElementById('prod-price').value.trim();
 
       if (!title || !desc || !image || !link || !price) {
-        showToast('Please fill in all required fields!');
+        showToast('⚠️ Please fill in all required fields!');
         return;
       }
 
       const product = {
         id: 'prod-' + Date.now().toString(36),
-        title: title,
+        title,
         description: desc,
-        image: image,
-        price: price,
+        image,
+        price,
         originalPrice: document.getElementById('prod-original').value.trim(),
         affiliateLink: link,
         category: document.getElementById('prod-category').value,
@@ -216,142 +477,200 @@
         badge: document.getElementById('prod-badge').value
       };
 
-      const jsonText = JSON.stringify(product, null, 2);
-      document.getElementById('json-text').textContent = jsonText;
-      document.getElementById('json-output-container').style.display = 'block';
-      document.getElementById('json-output-container').scrollIntoView({ behavior: 'smooth' });
+      products.unshift(product); // Add to top
+      saveToStorage();
+      clearForm();
 
-      showToast('JSON generated! Copy and paste it into products.json');
+      // Show success
+      const banner = document.getElementById('success-banner');
+      banner.style.display = 'block';
+      setTimeout(() => banner.style.display = 'none', 3000);
+      showToast('✅ Product added! Go to "All Products" tab to download the updated JSON.');
     }
 
-    // Copy JSON to clipboard
-    function copyJSON() {
-      const text = document.getElementById('json-text').textContent;
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('Copied to clipboard! ✅');
-      }).catch(() => {
-        // Fallback for older browsers
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-        showToast('Copied to clipboard! ✅');
-      });
-    }
+    // ── Render Manager Grid ────────────────────────────────
+    function renderManager() {
+      const grid = document.getElementById('manager-grid');
+      if (!grid) return;
 
-    // Preview product card
-    function previewProduct() {
-      const title = document.getElementById('prod-title').value.trim() || 'Product Title';
-      const desc = document.getElementById('prod-desc').value.trim() || 'Product description goes here...';
-      const image = document.getElementById('prod-image').value.trim() || 'https://via.placeholder.com/300x375?text=No+Image';
-      const price = document.getElementById('prod-price').value.trim() || '$0.00';
-      const originalPrice = document.getElementById('prod-original').value.trim();
-      const category = document.getElementById('prod-category').value;
-      const badge = document.getElementById('prod-badge').value;
-
-      const badgeHTML = badge ? `<span class="product-card__badge">${badge}</span>` : '';
-      const originalHTML = originalPrice ? `<span class="original">${originalPrice}</span>` : '';
-
-      document.getElementById('preview-card').innerHTML = `
-        <article class="product-card">
-          <div class="product-card__image">
-            ${badgeHTML}
-            <img src="${image}" alt="${title}" style="width:100%;height:100%;object-fit:cover;">
-          </div>
-          <div class="product-card__body">
-            <span class="product-card__category">${category}</span>
-            <h3 class="product-card__title">${title}</h3>
-            <p class="product-card__desc">${desc}</p>
-            <div class="product-card__footer">
-              <span class="product-card__price">${price} ${originalHTML}</span>
-              <span class="product-card__cta">Shop Now →</span>
-            </div>
-          </div>
-        </article>`;
-
-      document.getElementById('preview-container').style.display = 'block';
-      document.getElementById('preview-container').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // Clear form
-    function clearForm() {
-      document.querySelectorAll('#admin-form input, #admin-form textarea').forEach(el => el.value = '');
-      document.getElementById('prod-category').selectedIndex = 0;
-      document.getElementById('prod-badge').selectedIndex = 0;
-      document.getElementById('prod-featured').selectedIndex = 0;
-      document.getElementById('json-output-container').style.display = 'none';
-      document.getElementById('preview-container').style.display = 'none';
-      showToast('Form cleared');
-    }
-
-    // Load analytics
-    function loadAnalytics() {
-      const clicks = JSON.parse(localStorage.getItem('nocap_clicks') || '[]');
-      const container = document.getElementById('analytics-content');
-
-      if (clicks.length === 0) {
-        container.innerHTML = '<p>No clicks tracked yet. Click data appears here after visitors click "Shop Now" buttons.</p>';
+      if (products.length === 0) {
+        grid.innerHTML = '<p style="color: var(--color-text-muted); text-align: center; grid-column: 1/-1; padding: 40px;">No products yet. Add your first one! ✨</p>';
         return;
       }
 
-      // Group by product
+      grid.innerHTML = products.map((p, i) => `
+        <div class="mini-card">
+          <button class="mini-card__delete" onclick="deleteProduct(${i})" title="Delete">✕</button>
+          <button class="mini-card__edit" onclick="openEdit(${i})" title="Edit">✎</button>
+          <img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x180?text=No+Image'">
+          <div class="mini-card__body">
+            <div class="mini-card__title">${p.title}</div>
+            <div class="mini-card__meta">
+              <span>${p.category}</span>
+              <span style="font-weight: 600;">${p.price}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ── Delete Product ─────────────────────────────────────
+    function deleteProduct(index) {
+      if (!confirm(`Delete "${products[index].title}"?`)) return;
+      products.splice(index, 1);
+      saveToStorage();
+      renderManager();
+      showToast('🗑 Product deleted');
+    }
+
+    // ── Edit Product ───────────────────────────────────────
+    function openEdit(index) {
+      const p = products[index];
+      document.getElementById('edit-id').value = index;
+      document.getElementById('edit-title').value = p.title;
+      document.getElementById('edit-desc').value = p.description;
+      document.getElementById('edit-image').value = p.image;
+      document.getElementById('edit-link').value = p.affiliateLink;
+      document.getElementById('edit-price').value = p.price;
+      document.getElementById('edit-original').value = p.originalPrice || '';
+      document.getElementById('edit-category').value = p.category;
+      document.getElementById('edit-featured').value = p.featured ? 'true' : 'false';
+      document.getElementById('edit-modal').classList.add('open');
+    }
+
+    function saveEdit() {
+      const i = parseInt(document.getElementById('edit-id').value);
+      products[i].title = document.getElementById('edit-title').value.trim();
+      products[i].description = document.getElementById('edit-desc').value.trim();
+      products[i].image = document.getElementById('edit-image').value.trim();
+      products[i].affiliateLink = document.getElementById('edit-link').value.trim();
+      products[i].price = document.getElementById('edit-price').value.trim();
+      products[i].originalPrice = document.getElementById('edit-original').value.trim();
+      products[i].category = document.getElementById('edit-category').value;
+      products[i].featured = document.getElementById('edit-featured').value === 'true';
+      saveToStorage();
+      renderManager();
+      closeModal();
+      showToast('✅ Product updated');
+    }
+
+    function closeModal() {
+      document.getElementById('edit-modal').classList.remove('open');
+    }
+
+    // ── Download JSON ──────────────────────────────────────
+    function downloadJSON() {
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'products.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('💾 products.json downloaded! Replace the old file and push to GitHub.');
+    }
+
+    // ── Import JSON ────────────────────────────────────────
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data)) {
+            products = data;
+            saveToStorage();
+            renderManager();
+            showToast(`📂 Imported ${data.length} products!`);
+          } else {
+            showToast('⚠️ Invalid format — file must contain a JSON array');
+          }
+        } catch (err) {
+          showToast('⚠️ Failed to parse JSON file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ── Image Preview ──────────────────────────────────────
+    document.getElementById('prod-image').addEventListener('input', function() {
+      const preview = document.getElementById('img-preview');
+      if (this.value.trim()) {
+        preview.src = this.value.trim();
+        preview.style.display = 'block';
+        preview.onerror = () => { preview.style.display = 'none'; };
+      } else {
+        preview.style.display = 'none';
+      }
+    });
+
+    // Drag and drop visual feedback
+    const dragZone = document.getElementById('drag-zone');
+    dragZone.addEventListener('dragover', (e) => { e.preventDefault(); dragZone.classList.add('dragover'); });
+    dragZone.addEventListener('dragleave', () => dragZone.classList.remove('dragover'));
+    dragZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragZone.classList.remove('dragover');
+      showToast('📸 Upload the image to ImgBB.com first, then paste the URL!');
+    });
+
+    // ── Clear Form ─────────────────────────────────────────
+    function clearForm() {
+      document.querySelectorAll('#admin-form input[type="text"], #admin-form input[type="url"], #admin-form textarea').forEach(el => el.value = '');
+      document.getElementById('prod-category').selectedIndex = 0;
+      document.getElementById('prod-badge').selectedIndex = 0;
+      document.getElementById('prod-featured').selectedIndex = 0;
+      document.getElementById('img-preview').style.display = 'none';
+    }
+
+    // ── Analytics ──────────────────────────────────────────
+    function loadAnalytics() {
+      const clicks = JSON.parse(localStorage.getItem('nocap_clicks') || '[]');
+      const container = document.getElementById('analytics-content');
+      if (!container) return;
+
+      if (clicks.length === 0) {
+        container.innerHTML = '<p style="color:var(--color-text-muted);">No clicks tracked yet. Data appears after visitors click "Shop Now" buttons.</p>';
+        return;
+      }
+
       const grouped = {};
-      clicks.forEach(click => {
-        if (!grouped[click.productTitle]) {
-          grouped[click.productTitle] = { count: 0, lastClick: click.timestamp };
-        }
-        grouped[click.productTitle].count++;
-        if (click.timestamp > grouped[click.productTitle].lastClick) {
-          grouped[click.productTitle].lastClick = click.timestamp;
-        }
+      clicks.forEach(c => {
+        if (!grouped[c.productTitle]) grouped[c.productTitle] = { count: 0, last: c.timestamp };
+        grouped[c.productTitle].count++;
+        if (c.timestamp > grouped[c.productTitle].last) grouped[c.productTitle].last = c.timestamp;
       });
 
-      let html = `<p style="margin-bottom: var(--spacing-md);"><strong>Total Clicks:</strong> ${clicks.length}</p>`;
-      html += '<table style="width: 100%; border-collapse: collapse;">';
-      html += '<tr style="border-bottom: 2px solid var(--color-border-light);">';
-      html += '<th style="text-align: left; padding: 8px; font-size: var(--font-size-small);">Product</th>';
-      html += '<th style="text-align: center; padding: 8px; font-size: var(--font-size-small);">Clicks</th>';
-      html += '<th style="text-align: right; padding: 8px; font-size: var(--font-size-small);">Last Click</th>';
-      html += '</tr>';
-
-      Object.entries(grouped)
-        .sort((a, b) => b[1].count - a[1].count)
-        .forEach(([title, data]) => {
-          html += `<tr style="border-bottom: 1px solid var(--color-border-light);">`;
-          html += `<td style="padding: 8px; font-size: var(--font-size-small);">${title}</td>`;
-          html += `<td style="text-align: center; padding: 8px; font-weight: 600;">${data.count}</td>`;
-          html += `<td style="text-align: right; padding: 8px; font-size: var(--font-size-xs); color: var(--color-text-muted);">${new Date(data.lastClick).toLocaleDateString()}</td>`;
-          html += '</tr>';
-        });
-
+      let html = `<p style="margin-bottom:16px;"><strong>Total Clicks:</strong> ${clicks.length}</p>`;
+      html += '<table style="width:100%;border-collapse:collapse;">';
+      html += '<tr style="border-bottom:2px solid var(--color-border-light);"><th style="text-align:left;padding:8px;font-size:var(--font-size-small);">Product</th><th style="text-align:center;padding:8px;">Clicks</th><th style="text-align:right;padding:8px;font-size:var(--font-size-small);">Last</th></tr>';
+      Object.entries(grouped).sort((a,b) => b[1].count - a[1].count).forEach(([title, data]) => {
+        html += `<tr style="border-bottom:1px solid var(--color-border-light);"><td style="padding:8px;font-size:var(--font-size-small);">${title}</td><td style="text-align:center;padding:8px;font-weight:600;">${data.count}</td><td style="text-align:right;padding:8px;font-size:var(--font-size-xs);color:var(--color-text-muted);">${new Date(data.last).toLocaleDateString()}</td></tr>`;
+      });
       html += '</table>';
       container.innerHTML = html;
     }
 
-    // Clear analytics
     function clearAnalytics() {
       localStorage.removeItem('nocap_clicks');
       loadAnalytics();
-      showToast('Analytics data cleared');
+      showToast('Analytics cleared');
     }
 
-    // Toast
-    function showToast(message) {
-      let toast = document.querySelector('.toast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.className = 'toast';
-        document.body.appendChild(toast);
-      }
-      toast.textContent = message;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2500);
+    // ── Toast ──────────────────────────────────────────────
+    function showToast(msg) {
+      let t = document.querySelector('.toast');
+      if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
     }
 
-    // Init
-    document.addEventListener('DOMContentLoaded', loadAnalytics);
+    // ── Init ───────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
 </html>
