@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nocapfinds — Discover What's Trending</title>
+  <meta name="description" content="Your go-to destination for the trendiest finds in beauty, fashion, home, tech & lifestyle. Curated picks that are actually worth the hype.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-text">nocap<span>finds</span></span>
+        <span class="logo-dot"></span>
+      </a>
+      <nav class="nav">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="products.html">Finds</a></li>
+          <li><a href="products.html?cat=beauty">Beauty</a></li>
+          <li><a href="products.html?cat=fashion">Fashion</a></li>
+          <li><a href="products.html?cat=home">Home</a></li>
+          <li><a href="products.html?cat=tech">Tech</a></li>
+        </ul>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <div class="mobile-overlay"></div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">No Cap, Just Finds</div>
+        <h1>Discover What's <span class="highlight">Actually</span> Worth the Hype</h1>
+        <p class="hero-desc">
+          Your curated feed of the trendiest products in beauty, fashion, home, and tech. We find it, review it, and share the link — so you don't have to scroll forever.
+        </p>
+        <div class="hero-actions">
+          <a href="products.html" class="btn btn--primary">Browse Finds ✨</a>
+          <a href="#categories" class="btn btn--secondary">Shop by Category</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&h=700&fit=crop" alt="Beauty and lifestyle products">
+          <div class="hero-float-card hero-float-card--top">🔥 Trending Now</div>
+          <div class="hero-float-card hero-float-card--bottom">💕 Girl Approved</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending / Featured Section -->
+  <section class="section" id="trending">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Trending Right Now</h2>
+        <p>The most-loved finds this week — handpicked just for you</p>
+        <div class="accent-line"></div>
+      </div>
+      <div class="product-grid" id="featured-grid">
+        <!-- Loaded dynamically from products.json -->
+      </div>
+      <div style="text-align: center; margin-top: var(--spacing-xl);">
+        <a href="products.html" class="btn btn--primary">View All Finds →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section section--subtle" id="categories">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Shop by Vibe</h2>
+        <p>Find exactly what you're looking for</p>
+        <div class="accent-line"></div>
+      </div>
+      <div class="category-grid fade-in">
+        <a href="products.html?cat=beauty" class="category-card">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=530&fit=crop" alt="Beauty">
+          <div class="category-card__overlay">
+            <span class="category-card__name">Beauty</span>
+            <span class="category-card__count">Skincare, Makeup & More</span>
+          </div>
+        </a>
+        <a href="products.html?cat=fashion" class="category-card">
+          <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=400&h=530&fit=crop" alt="Fashion">
+          <div class="category-card__overlay">
+            <span class="category-card__name">Fashion</span>
+            <span class="category-card__count">Clothes, Jewelry & Accessories</span>
+          </div>
+        </a>
+        <a href="products.html?cat=home" class="category-card">
+          <img src="https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=400&h=530&fit=crop" alt="Home">
+          <div class="category-card__overlay">
+            <span class="category-card__name">Home</span>
+            <span class="category-card__count">Cozy Vibes & Decor</span>
+          </div>
+        </a>
+        <a href="products.html?cat=tech" class="category-card">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=530&fit=crop" alt="Tech">
+          <div class="category-card__overlay">
+            <span class="category-card__name">Tech</span>
+            <span class="category-card__count">Gadgets & Gear</span>
+          </div>
+        </a>
+        <a href="products.html?cat=lifestyle" class="category-card">
+          <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=530&fit=crop" alt="Books & Lifestyle">
+          <div class="category-card__overlay">
+            <span class="category-card__name">Lifestyle</span>
+            <span class="category-card__count">Books, Wellness & Self-Care</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>How It Works</h2>
+        <p>We keep it simple so you can shop smarter</p>
+        <div class="accent-line"></div>
+      </div>
+      <div class="category-grid fade-in" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
+        <div style="text-align: center; padding: var(--spacing-lg);">
+          <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">🔍</div>
+          <h3 style="font-family: var(--font-accent); margin-bottom: var(--spacing-xs);">We Find It</h3>
+          <p style="color: var(--color-text-secondary); font-size: var(--font-size-small);">We scroll, research, and test so you don't have to waste hours looking.</p>
+        </div>
+        <div style="text-align: center; padding: var(--spacing-lg);">
+          <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">💬</div>
+          <h3 style="font-family: var(--font-accent); margin-bottom: var(--spacing-xs);">We Review It</h3>
+          <p style="color: var(--color-text-secondary); font-size: var(--font-size-small);">Honest takes on whether it's actually worth the hype — no cap.</p>
+        </div>
+        <div style="text-align: center; padding: var(--spacing-lg);">
+          <div style="font-size: 3rem; margin-bottom: var(--spacing-sm);">🛒</div>
+          <h3 style="font-family: var(--font-accent); margin-bottom: var(--spacing-xs);">You Shop It</h3>
+          <p style="color: var(--color-text-secondary); font-size: var(--font-size-small);">Click the link, grab the deal, and enjoy your new favorite thing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section">
+    <div class="container">
+      <div class="newsletter fade-in">
+        <h2>Never Miss a Find</h2>
+        <p>Get the latest trending products dropped straight to your inbox. No spam, just good vibes.</p>
+        <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+          <input type="email" placeholder="your email ✨" required>
+          <button type="submit" class="btn btn--primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <div class="logo-text">nocap<span>finds</span></div>
+        <p>Your go-to source for trending products that are actually worth it. Curated with love for the girls who want the best ✨</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="#" aria-label="TikTok">🎵</a>
+          <a href="#" aria-label="Pinterest">📌</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="products.html?cat=beauty">Beauty</a></li>
+          <li><a href="products.html?cat=fashion">Fashion</a></li>
+          <li><a href="products.html?cat=home">Home</a></li>
+          <li><a href="products.html?cat=tech">Tech</a></li>
+          <li><a href="products.html?cat=lifestyle">Lifestyle</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Affiliate Disclosure</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 nocapfinds. All rights reserved. | We may earn a commission from links on this site.</p>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" aria-label="Scroll to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Finds — nocapfinds</title>
+  <meta name="description" content="Browse all trending products in beauty, fashion, home, tech & lifestyle. Filter, search, and shop what's actually worth the hype.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-text">nocap<span>finds</span></span>
+        <span class="logo-dot"></span>
+      </a>
+      <nav class="nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html" class="active">Finds</a></li>
+          <li><a href="products.html?cat=beauty">Beauty</a></li>
+          <li><a href="products.html?cat=fashion">Fashion</a></li>
+          <li><a href="products.html?cat=home">Home</a></li>
+          <li><a href="products.html?cat=tech">Tech</a></li>
+        </ul>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <div class="mobile-overlay"></div>
+
+  <!-- Page Header -->
+  <section class="section" style="padding-bottom: 0;">
+    <div class="container">
+      <div class="section-header">
+        <h1 style="font-family: var(--font-accent); font-size: var(--font-size-h1);">All Finds</h1>
+        <p id="product-count">Loading products...</p>
+        <div class="accent-line"></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar fade-in">
+        <div class="filter-categories" id="filter-categories">
+          <button class="filter-btn active" data-category="all">All</button>
+          <button class="filter-btn" data-category="beauty">Beauty</button>
+          <button class="filter-btn" data-category="fashion">Fashion</button>
+          <button class="filter-btn" data-category="home">Home</button>
+          <button class="filter-btn" data-category="tech">Tech</button>
+          <button class="filter-btn" data-category="lifestyle">Lifestyle</button>
+          <button class="filter-btn" data-category="books">Books</button>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search finds...">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section class="section" style="padding-top: var(--spacing-lg);">
+    <div class="container">
+      <div class="product-grid" id="product-grid">
+        <!-- Products loaded dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section">
+    <div class="container">
+      <div class="newsletter fade-in">
+        <h2>Never Miss a Find</h2>
+        <p>Get the latest trending products dropped straight to your inbox.</p>
+        <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+          <input type="email" placeholder="your email ✨" required>
+          <button type="submit" class="btn btn--primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <div class="logo-text">nocap<span>finds</span></div>
+        <p>Your go-to source for trending products that are actually worth it. Curated with love ✨</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="#" aria-label="TikTok">🎵</a>
+          <a href="#" aria-label="Pinterest">📌</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="products.html?cat=beauty">Beauty</a></li>
+          <li><a href="products.html?cat=fashion">Fashion</a></li>
+          <li><a href="products.html?cat=home">Home</a></li>
+          <li><a href="products.html?cat=tech">Tech</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Affiliate Disclosure</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 nocapfinds. All rights reserved. | We may earn a commission from links on this site.</p>
+    </div>
+  </footer>
+
+  <button class="scroll-top" aria-label="Scroll to top">↑</button>
+
+  <script src="script.js"></script>
+  <script>
+    // Auto-select category from URL param
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const cat = params.get('cat');
+      if (cat) {
+        setTimeout(() => {
+          const btn = document.querySelector(`[data-category="${cat.toLowerCase()}"]`);
+          if (btn) btn.click();
+        }, 500);
+      }
+    });
+  </script>
+</body>
+</html>

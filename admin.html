@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Product — nocapfinds Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-text">nocap<span>finds</span></span>
+        <span class="logo-dot"></span>
+      </a>
+      <nav class="nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Finds</a></li>
+          <li><a href="admin.html" class="active">Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Admin Content -->
+  <section class="admin-page">
+    <div class="container container--narrow">
+      <div class="section-header">
+        <h1 style="font-family: var(--font-accent); font-size: var(--font-size-h1);">Add New Product</h1>
+        <p>Fill in the form → Generate JSON → Paste into <code>products.json</code></p>
+        <div class="accent-line"></div>
+      </div>
+
+      <div class="admin-form" id="admin-form">
+        <!-- Row 1: Title -->
+        <div class="form-group">
+          <label for="prod-title">Product Title *</label>
+          <input type="text" id="prod-title" placeholder="e.g., Laneige Lip Sleeping Mask" required>
+        </div>
+
+        <!-- Row 2: Description -->
+        <div class="form-group">
+          <label for="prod-desc">Description *</label>
+          <textarea id="prod-desc" placeholder="Write a fun, engaging description of the product..." required></textarea>
+        </div>
+
+        <!-- Row 3: Image URL + Affiliate Link -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prod-image">Image URL *</label>
+            <input type="url" id="prod-image" placeholder="https://i.ibb.co/your-image.jpg" required>
+          </div>
+          <div class="form-group">
+            <label for="prod-link">Affiliate Link *</label>
+            <input type="url" id="prod-link" placeholder="https://amzn.to/your-link" required>
+          </div>
+        </div>
+
+        <!-- Row 4: Price + Original Price -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prod-price">Price *</label>
+            <input type="text" id="prod-price" placeholder="$24.00">
+          </div>
+          <div class="form-group">
+            <label for="prod-original">Original Price (optional — strike-through)</label>
+            <input type="text" id="prod-original" placeholder="$35.00">
+          </div>
+        </div>
+
+        <!-- Row 5: Category + Badge -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prod-category">Category *</label>
+            <select id="prod-category">
+              <option value="Beauty">Beauty</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Home">Home</option>
+              <option value="Tech">Tech</option>
+              <option value="Lifestyle">Lifestyle</option>
+              <option value="Books">Books</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prod-badge">Badge (optional)</label>
+            <select id="prod-badge">
+              <option value="">None</option>
+              <option value="Trending">🔥 Trending</option>
+              <option value="Best Seller">⭐ Best Seller</option>
+              <option value="Viral">📱 Viral</option>
+              <option value="New">🆕 New</option>
+              <option value="Popular">💕 Popular</option>
+              <option value="Gift Idea">🎁 Gift Idea</option>
+              <option value="Cozy Pick">☕ Cozy Pick</option>
+              <option value="10% Off">10% Off</option>
+              <option value="20% Off">20% Off</option>
+              <option value="30% Off">30% Off</option>
+              <option value="50% Off">50% Off</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 6: Tags + Featured -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prod-tags">Tags (comma-separated)</label>
+            <input type="text" id="prod-tags" placeholder="skincare, lips, bestseller">
+          </div>
+          <div class="form-group">
+            <label for="prod-featured">Featured on Homepage?</label>
+            <select id="prod-featured">
+              <option value="false">No</option>
+              <option value="true">Yes</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div style="display: flex; gap: var(--spacing-md); flex-wrap: wrap; margin-top: var(--spacing-md);">
+          <button class="btn btn--primary" onclick="generateJSON()">✨ Generate JSON</button>
+          <button class="btn btn--secondary" onclick="previewProduct()">👀 Preview Card</button>
+          <button class="btn btn--ghost" onclick="clearForm()">🗑 Clear Form</button>
+        </div>
+
+        <!-- Preview -->
+        <div id="preview-container" style="margin-top: var(--spacing-lg); display: none;">
+          <h3 style="font-family: var(--font-accent); margin-bottom: var(--spacing-md);">Card Preview</h3>
+          <div class="product-grid" style="grid-template-columns: 1fr; max-width: 320px;">
+            <div id="preview-card"></div>
+          </div>
+        </div>
+
+        <!-- JSON Output -->
+        <div id="json-output-container" style="display: none; margin-top: var(--spacing-lg);">
+          <h3 style="font-family: var(--font-accent); margin-bottom: var(--spacing-sm);">Generated JSON</h3>
+          <p style="font-size: var(--font-size-small); color: var(--color-text-muted); margin-bottom: var(--spacing-sm);">
+            Copy this and paste it into <code>products.json</code> (add a comma before it if it's not the first item).
+          </p>
+          <div class="json-output" id="json-output">
+            <button class="copy-btn" onclick="copyJSON()">📋 Copy</button>
+            <pre id="json-text"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Guide -->
+      <div style="margin-top: var(--spacing-xl); padding: var(--spacing-lg); background: var(--color-accent-peach); border-radius: var(--card-radius);">
+        <h3 style="font-family: var(--font-accent); margin-bottom: var(--spacing-md);">📖 Quick Guide: How to Add a Product</h3>
+        <ol style="line-height: 2; padding-left: var(--spacing-md); color: var(--color-text-secondary);">
+          <li><strong>Upload your product image</strong> to <a href="https://imgbb.com" target="_blank">ImgBB</a> (free) and copy the direct image URL</li>
+          <li><strong>Get your affiliate link</strong> from Amazon Associates, ShareASale, etc.</li>
+          <li><strong>Fill in the form above</strong> with all the product details</li>
+          <li><strong>Click "Generate JSON"</strong> to get the product entry</li>
+          <li><strong>Open <code>products.json</code></strong> in any text editor</li>
+          <li><strong>Paste the JSON</strong> before the last <code>]</code> bracket (add a comma after the previous entry)</li>
+          <li><strong>Save the file</strong> — that's it! The product will appear on the site.</li>
+        </ol>
+      </div>
+
+      <!-- Click Analytics -->
+      <div style="margin-top: var(--spacing-xl);" id="analytics-section">
+        <div class="section-header">
+          <h2>Click Analytics</h2>
+          <p>Simple tracking of affiliate link clicks (stored in your browser)</p>
+          <div class="accent-line"></div>
+        </div>
+        <div class="admin-form">
+          <div id="analytics-content" style="color: var(--color-text-secondary);">
+            Loading analytics...
+          </div>
+          <button class="btn btn--ghost" onclick="clearAnalytics()" style="margin-top: var(--spacing-md);">Clear Analytics Data</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container" style="display: block; text-align: center;">
+      <div class="footer-bottom" style="border: none; margin: 0; padding: var(--spacing-md) 0;">
+        <p>nocapfinds Admin Panel — For your eyes only 👀</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Generate JSON from form
+    function generateJSON() {
+      const title = document.getElementById('prod-title').value.trim();
+      const desc = document.getElementById('prod-desc').value.trim();
+      const image = document.getElementById('prod-image').value.trim();
+      const link = document.getElementById('prod-link').value.trim();
+      const price = document.getElementById('prod-price').value.trim();
+
+      if (!title || !desc || !image || !link || !price) {
+        showToast('Please fill in all required fields!');
+        return;
+      }
+
+      const product = {
+        id: 'prod-' + Date.now().toString(36),
+        title: title,
+        description: desc,
+        image: image,
+        price: price,
+        originalPrice: document.getElementById('prod-original').value.trim(),
+        affiliateLink: link,
+        category: document.getElementById('prod-category').value,
+        tags: document.getElementById('prod-tags').value.split(',').map(t => t.trim()).filter(t => t),
+        dateAdded: new Date().toISOString().split('T')[0],
+        featured: document.getElementById('prod-featured').value === 'true',
+        badge: document.getElementById('prod-badge').value
+      };
+
+      const jsonText = JSON.stringify(product, null, 2);
+      document.getElementById('json-text').textContent = jsonText;
+      document.getElementById('json-output-container').style.display = 'block';
+      document.getElementById('json-output-container').scrollIntoView({ behavior: 'smooth' });
+
+      showToast('JSON generated! Copy and paste it into products.json');
+    }
+
+    // Copy JSON to clipboard
+    function copyJSON() {
+      const text = document.getElementById('json-text').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Copied to clipboard! ✅');
+      }).catch(() => {
+        // Fallback for older browsers
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('Copied to clipboard! ✅');
+      });
+    }
+
+    // Preview product card
+    function previewProduct() {
+      const title = document.getElementById('prod-title').value.trim() || 'Product Title';
+      const desc = document.getElementById('prod-desc').value.trim() || 'Product description goes here...';
+      const image = document.getElementById('prod-image').value.trim() || 'https://via.placeholder.com/300x375?text=No+Image';
+      const price = document.getElementById('prod-price').value.trim() || '$0.00';
+      const originalPrice = document.getElementById('prod-original').value.trim();
+      const category = document.getElementById('prod-category').value;
+      const badge = document.getElementById('prod-badge').value;
+
+      const badgeHTML = badge ? `<span class="product-card__badge">${badge}</span>` : '';
+      const originalHTML = originalPrice ? `<span class="original">${originalPrice}</span>` : '';
+
+      document.getElementById('preview-card').innerHTML = `
+        <article class="product-card">
+          <div class="product-card__image">
+            ${badgeHTML}
+            <img src="${image}" alt="${title}" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">${category}</span>
+            <h3 class="product-card__title">${title}</h3>
+            <p class="product-card__desc">${desc}</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">${price} ${originalHTML}</span>
+              <span class="product-card__cta">Shop Now →</span>
+            </div>
+          </div>
+        </article>`;
+
+      document.getElementById('preview-container').style.display = 'block';
+      document.getElementById('preview-container').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Clear form
+    function clearForm() {
+      document.querySelectorAll('#admin-form input, #admin-form textarea').forEach(el => el.value = '');
+      document.getElementById('prod-category').selectedIndex = 0;
+      document.getElementById('prod-badge').selectedIndex = 0;
+      document.getElementById('prod-featured').selectedIndex = 0;
+      document.getElementById('json-output-container').style.display = 'none';
+      document.getElementById('preview-container').style.display = 'none';
+      showToast('Form cleared');
+    }
+
+    // Load analytics
+    function loadAnalytics() {
+      const clicks = JSON.parse(localStorage.getItem('nocap_clicks') || '[]');
+      const container = document.getElementById('analytics-content');
+
+      if (clicks.length === 0) {
+        container.innerHTML = '<p>No clicks tracked yet. Click data appears here after visitors click "Shop Now" buttons.</p>';
+        return;
+      }
+
+      // Group by product
+      const grouped = {};
+      clicks.forEach(click => {
+        if (!grouped[click.productTitle]) {
+          grouped[click.productTitle] = { count: 0, lastClick: click.timestamp };
+        }
+        grouped[click.productTitle].count++;
+        if (click.timestamp > grouped[click.productTitle].lastClick) {
+          grouped[click.productTitle].lastClick = click.timestamp;
+        }
+      });
+
+      let html = `<p style="margin-bottom: var(--spacing-md);"><strong>Total Clicks:</strong> ${clicks.length}</p>`;
+      html += '<table style="width: 100%; border-collapse: collapse;">';
+      html += '<tr style="border-bottom: 2px solid var(--color-border-light);">';
+      html += '<th style="text-align: left; padding: 8px; font-size: var(--font-size-small);">Product</th>';
+      html += '<th style="text-align: center; padding: 8px; font-size: var(--font-size-small);">Clicks</th>';
+      html += '<th style="text-align: right; padding: 8px; font-size: var(--font-size-small);">Last Click</th>';
+      html += '</tr>';
+
+      Object.entries(grouped)
+        .sort((a, b) => b[1].count - a[1].count)
+        .forEach(([title, data]) => {
+          html += `<tr style="border-bottom: 1px solid var(--color-border-light);">`;
+          html += `<td style="padding: 8px; font-size: var(--font-size-small);">${title}</td>`;
+          html += `<td style="text-align: center; padding: 8px; font-weight: 600;">${data.count}</td>`;
+          html += `<td style="text-align: right; padding: 8px; font-size: var(--font-size-xs); color: var(--color-text-muted);">${new Date(data.lastClick).toLocaleDateString()}</td>`;
+          html += '</tr>';
+        });
+
+      html += '</table>';
+      container.innerHTML = html;
+    }
+
+    // Clear analytics
+    function clearAnalytics() {
+      localStorage.removeItem('nocap_clicks');
+      loadAnalytics();
+      showToast('Analytics data cleared');
+    }
+
+    // Toast
+    function showToast(message) {
+      let toast = document.querySelector('.toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.className = 'toast';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', loadAnalytics);
+  </script>
+</body>
+</html>

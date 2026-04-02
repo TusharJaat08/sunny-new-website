@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — nocapfinds</title>
+  <meta name="description" content="Check out this trending product on nocapfinds — curated picks that are actually worth the hype.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-text">nocap<span>finds</span></span>
+        <span class="logo-dot"></span>
+      </a>
+      <nav class="nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Finds</a></li>
+          <li><a href="products.html?cat=beauty">Beauty</a></li>
+          <li><a href="products.html?cat=fashion">Fashion</a></li>
+          <li><a href="products.html?cat=home">Home</a></li>
+          <li><a href="products.html?cat=tech">Tech</a></li>
+        </ul>
+        <button class="menu-toggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <div class="mobile-overlay"></div>
+
+  <!-- Post Detail -->
+  <main class="post-detail">
+    <nav class="post-detail__breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <a href="products.html">Finds</a>
+      <span>›</span>
+      <span id="post-category">Loading...</span>
+    </nav>
+
+    <img id="post-image" class="post-detail__image" src="" alt="" loading="lazy">
+
+    <span class="post-detail__category" id="post-category-label"></span>
+    <h1 class="post-detail__title" id="post-title">Loading...</h1>
+
+    <div class="post-detail__meta">
+      <span>📅 <span id="post-date"></span></span>
+      <span>💕 nocapfinds pick</span>
+    </div>
+
+    <div class="post-detail__body" id="post-body">
+      <!-- Product description loaded here -->
+    </div>
+
+    <div class="post-detail__cta-box">
+      <h3>Ready to Grab This Find?</h3>
+      <p>Click below to shop at the best price — we found the deal so you don't have to.</p>
+      <div class="post-detail__price-tag" id="post-price"></div>
+      <a href="#" id="post-cta" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+        Shop Now →
+      </a>
+    </div>
+
+    <!-- Related Products -->
+    <section style="margin-top: var(--spacing-xxl);">
+      <div class="section-header">
+        <h2>You Might Also Love</h2>
+        <p>More finds in the same category</p>
+        <div class="accent-line"></div>
+      </div>
+      <div class="product-grid" id="related-grid" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));">
+        <!-- Related products loaded dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <div class="logo-text">nocap<span>finds</span></div>
+        <p>Curated with love for the girls who want the best ✨</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="#" aria-label="TikTok">🎵</a>
+          <a href="#" aria-label="Pinterest">📌</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="products.html?cat=beauty">Beauty</a></li>
+          <li><a href="products.html?cat=fashion">Fashion</a></li>
+          <li><a href="products.html?cat=home">Home</a></li>
+          <li><a href="products.html?cat=tech">Tech</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Affiliate Disclosure</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 nocapfinds. All rights reserved. | We may earn a commission from links on this site.</p>
+    </div>
+  </footer>
+
+  <button class="scroll-top" aria-label="Scroll to top">↑</button>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      loadPostDetail();
+    });
+  </script>
+</body>
+</html>
